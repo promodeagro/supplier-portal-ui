@@ -260,13 +260,13 @@ export function Dashboard() {
                 <span>Add New Supplier</span>
               </Link>
             </Button>
-            <Button className="h-auto p-4 flex flex-col items-center gap-2 bg-gradient-secondary hover:bg-gradient-secondary/90" asChild>
+            <Button className="h-auto p-4 flex flex-col items-center gap-2 bg-gradient-primary hover:bg-gradient-primary/90" asChild>
               <Link to="/purchase-orders">
                 <FileText className="h-6 w-6" />
                 <span>Create Purchase Order</span>
               </Link>
             </Button>
-            <Button className="h-auto p-4 flex flex-col items-center gap-2 bg-gradient-accent hover:bg-gradient-accent/90" asChild>
+            <Button className="h-auto p-4 flex flex-col items-center gap-2 bg-gradient-primary hover:bg-gradient-primary/90" asChild>
               <Link to="/billing">
                 <Receipt className="h-6 w-6" />
                 <span>Record Payment</span>

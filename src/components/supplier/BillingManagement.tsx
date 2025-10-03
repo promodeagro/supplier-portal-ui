@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Receipt, Download, Eye, Calendar, CreditCard, Smartphone, Banknote, Filter } from "lucide-react";
+import { Receipt, Download, Eye, Calendar, CreditCard, Smartphone, Banknote, Filter, DollarSign, CheckCircle, Clock, AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -211,28 +211,64 @@ Generated on: ${new Date().toLocaleString()}
     <div className="space-y-6">
       {/* Summary Cards */}
       <div className="grid gap-4 md:grid-cols-4">
-        <Card className="glass-card">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-primary">₹{totalAmount.toLocaleString()}</div>
-            <p className="text-sm text-muted-foreground">Total Billed</p>
+        <Card className="glass-card hover-glow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Total Billed
+                </p>
+                <p className="text-2xl font-bold text-primary">₹{totalAmount.toLocaleString()}</p>
+              </div>
+              <div className="p-3 rounded-lg bg-primary/10">
+                <Receipt className="h-6 w-6 text-primary" />
+              </div>
+            </div>
           </CardContent>
         </Card>
-        <Card className="glass-card">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-green-500">₹{totalPaid.toLocaleString()}</div>
-            <p className="text-sm text-muted-foreground">Total Paid</p>
+        <Card className="glass-card hover-glow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Total Paid
+                </p>
+                <p className="text-2xl font-bold text-green-500">₹{totalPaid.toLocaleString()}</p>
+              </div>
+              <div className="p-3 rounded-lg bg-green-500/10">
+                <CheckCircle className="h-6 w-6 text-green-500" />
+              </div>
+            </div>
           </CardContent>
         </Card>
-        <Card className="glass-card">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-orange-500">₹{totalPending.toLocaleString()}</div>
-            <p className="text-sm text-muted-foreground">Pending</p>
+        <Card className="glass-card hover-glow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Pending
+                </p>
+                <p className="text-2xl font-bold text-orange-500">₹{totalPending.toLocaleString()}</p>
+              </div>
+              <div className="p-3 rounded-lg bg-orange-500/10">
+                <Clock className="h-6 w-6 text-orange-500" />
+              </div>
+            </div>
           </CardContent>
         </Card>
-        <Card className="glass-card">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-accent">{billingRecords.filter(r => r.paymentStatus === 'overdue').length}</div>
-            <p className="text-sm text-muted-foreground">Overdue</p>
+        <Card className="glass-card hover-glow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Overdue
+                </p>
+                <p className="text-2xl font-bold text-red-500">{billingRecords.filter(r => r.paymentStatus === 'overdue').length}</p>
+              </div>
+              <div className="p-3 rounded-lg bg-red-500/10">
+                <AlertTriangle className="h-6 w-6 text-red-500" />
+              </div>
+            </div>
           </CardContent>
         </Card>
       </div>
